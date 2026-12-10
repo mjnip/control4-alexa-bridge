@@ -1,0 +1,23 @@
+services:
+  homeassistant:
+    container_name: homeassistant
+    image: ghcr.io/home-assistant/home-assistant:stable
+    ports:
+      - "8123:8123"
+      - "80:80"
+    volumes:
+      - ${HA_CONFIG_PATH:-./config}:/config
+    environment:
+      - TZ=${TZ:-America/New_York}
+    restart: unless-stopped
+
+  hue-https-proxy:
+    container_name: hue-https-proxy
+    image: caddy:2-alpine
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+    depends_on:
+      - homeassistant
+    restart: unless-stopped

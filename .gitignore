@@ -1,0 +1,17 @@
+# Local environment & secrets
+.env
+*.local
+
+# Home Assistant runtime data & databases (back up separately; contains tokens/credentials)
+config/
+homeassistant-config/
+matter-hub-data/
+*.db
+*.db-shm
+*.db-wal
+
+# Python / OS noise
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

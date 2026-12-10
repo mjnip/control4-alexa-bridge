@@ -1,0 +1,13 @@
+{
+	auto_https disable_redirects
+	default_sni 192.168.2.118
+}
+
+https://192.168.2.118:443 {
+	tls internal
+	log {
+		output stdout
+		format console
+	}
+	reverse_proxy homeassistant:80
+}
